@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Harish Kumar K.B - Portfolio</title>
+  <style>
+    * {margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',sans-serif;scroll-behavior:smooth;}
+    body {background:#f8fdfc;color:#0f3d3e;line-height:1.6;}
+    nav {display:flex;justify-content:space-between;align-items:center;padding:1rem 5%;background:#fff;position:fixed;width:100%;top:0;z-index:10;box-shadow:0 2px 10px rgba(0,0,0,0.1);}
+    nav a.logo {font-weight:bold;font-size:1.5rem;color:#146c72;text-decoration:none;}
+    nav ul {list-style:none;display:flex;gap:1.5rem;}
+    nav ul li a {color:#0f3d3e;text-decoration:none;font-weight:500;}
+    nav ul li a:hover {color:#146c72;}
+
+    header {height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;background:#f1fbfa;padding:0 1rem;}
+    header h1 {font-size:3.2rem;color:#0f3d3e;margin-bottom:0.5rem;font-weight:700;}
+    header h2 {font-size:1.4rem;color:#146c72;margin-bottom:0.5rem;font-weight:600;}
+    header h3 {font-size:1.1rem;color:#2b6063;max-width:600px;margin-bottom:1rem;font-weight:400;}
+    header p {max-width:700px;margin:auto;color:#2b6063;font-size:1rem;line-height:1.6;}
+
+    .buttons {margin-top:1.8rem;}
+    .btn {padding:0.8rem 1.4rem;border:2px solid #146c72;border-radius:8px;margin:0 0.3rem;font-weight:600;text-decoration:none;}
+    .btn.fill {background:#146c72;color:white;}
+    .btn:hover {opacity:0.9;}
+
+    .scroll-icon {margin-top:2.5rem;font-size:2rem;color:#146c72;animation:bounce 2s infinite;}
+    @keyframes bounce {0%,20%,50%,80%,100%{transform:translateY(0);}40%{transform:translateY(-10px);}60%{transform:translateY(-5px);}}
+
+    section {padding:6rem 10%;}
+    h2.section-title {text-align:center;font-size:2rem;margin-bottom:2rem;color:#0f3d3e;position:relative;}
+    h2.section-title::after {content:'';display:block;width:60px;height:3px;background:#146c72;margin:0.5rem auto;}
+
+    .about {display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:2rem;align-items:center;}
+    .about-text p {color:#2b6063;margin-bottom:1rem;}
+    .stats {display:flex;gap:1rem;}
+    .stat {background:#fff;padding:1rem 2rem;border-radius:12px;text-align:center;box-shadow:0 2px 8px rgba(0,0,0,0.05);}
+    .stat h3 {color:#146c72;font-size:1.5rem;}
+
+    .skills-grid {display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:1rem;}
+    .skill-card {background:#fff;padding:1rem 1.2rem;border-radius:10px;box-shadow:0 2px 8px rgba(0,0,0,0.05);}
+    .tags {margin-top:0.5rem;display:flex;flex-wrap:wrap;gap:0.4rem;}
+    .tag {background:#d1f5f3;padding:0.3rem 0.7rem;border-radius:20px;font-size:0.9rem;color:#0f3d3e;}
+
+    .projects-grid {display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1.5rem;}
+    .project {background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 3px 8px rgba(0,0,0,0.05);}
+    .project .thumb {background:linear-gradient(135deg,#1e9c91,#146c72);color:white;text-align:center;padding:3rem 0;font-size:2rem;}
+    .project .content {padding:1rem;}
+    .project h3 {color:#0f3d3e;margin-bottom:0.5rem;}
+    .project p {color:#2b6063;font-size:0.95rem;margin-bottom:1rem;}
+    .project a {text-decoration:none;color:#146c72;font-weight:600;}
+
+    .timeline {border-left:3px solid #146c72;margin:2rem auto;padding-left:1.5rem;max-width:600px;}
+    .timeline-item {margin-bottom:2rem;}
+    .timeline-item h3 {color:#0f3d3e;}
+    .timeline-item p {color:#2b6063;font-size:0.95rem;}
+
+    .cert-grid {display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1rem;}
+    .cert {background:#fff;padding:1rem;border-radius:10px;box-shadow:0 2px 8px rgba(0,0,0,0.05);}
+    .cert h4 {color:#0f3d3e;}
+    .cert p {color:#2b6063;font-size:0.9rem;}
+    .cert a {color:#146c72;text-decoration:none;font-weight:500;}
+
+    .contact {max-width:600px;margin:auto;text-align:center;}
+    form {display:flex;flex-direction:column;gap:1rem;}
+    input, textarea {padding:0.8rem;border:1px solid #ccc;border-radius:8px;font-size:1rem;}
+    button {padding:0.8rem;border:none;border-radius:8px;background:#146c72;color:white;font-size:1rem;cursor:pointer;}
+    button:hover {opacity:0.9;}
+
+    footer {text-align:center;padding:2rem 1rem;color:#2b6063;font-size:0.9rem;}
+  </style>
+</head>
+<body>
+  <nav>
+    <a href="#home" class="logo">HK</a>
+    <ul>
+      <li><a href="#home">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#education">Education</a></li>
+      <li><a href="#certificates">Certificates</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <header id="home">
+    <h1>Hi, I'm Harish Kumar K.B</h1>
+    <h2>Machine Learning Engineer</h2>
+    <h3>Specializing in Artificial Intelligence and Web Development</h3>
+    <p>Passionate about developing cutting-edge AI solutions and transforming data into actionable insights. Completed B.E. in CSE (AIML) with 8.14 CGPA at SRM Easwari Engineering College.</p>
+    <div class="buttons">
+      <a href="#projects" class="btn fill">View My Work</a>
+      <a href="Harish_Kumar_Resume.pdf" class="btn">View Resume</a>
+      <a href="#contact" class="btn">Get In Touch</a>
+    </div>
+    <div class="scroll-icon">↓</div>
+  </header>
+
+  <section id="about">
+    <h2 class="section-title">About Me</h2>
+    <div class="about">
+      <div class="about-text">
+        <p>I am an AI/ML enthusiast with hands-on experience in Android development. I enjoy learning and creating innovative solutions that merge data and technology to solve real-world challenges.</p>
+        <p>I completed my B.E. in Computer Science and Engineering (AIML) with 8.14 CGPA from SRM Easwari Engineering College.</p>
+        <div class="stats">
+          <div class="stat"><h3>8.14</h3><p>CGPA</p></div>
+          <div class="stat"><h3>1+</h3><p>Projects</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills">
+    <h2 class="section-title">Skills & Expertise</h2>
+    <div class="skills-grid">
+      <div class="skill-card">
+        <h3>Programming & Data Science</h3>
+        <div class="tags">
+          <span class="tag">Python</span>
+          <span class="tag">SQL</span>
+          <span class="tag">Pandas</span>
+          <span class="tag">Scikit-learn</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <h3>AI & Machine Learning</h3>
+        <div class="tags">
+          <span class="tag">NLP</span>
+          <span class="tag">Computer Vision</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <h3>Web & Mobile</h3>
+        <div class="tags">
+          <span class="tag">React</span>
+          <span class="tag">Android</span>
+          <span class="tag">HTML/CSS</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects">
+    <h2 class="section-title">Featured Projects</h2>
+    <div class="projects-grid">
+      <div class="project">
+        <div class="thumb">📱</div>
+        <div class="content">
+          <h3>Android App Development</h3>
+          <p>Completed as part of a project at Dr.M.G.R University — developed an Android app using native SDK.</p>
+          <a href="https://pic.surf/0c8." target="_blank">View Project</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="education">
+    <h2 class="section-title">Education</h2>
+    <div class="timeline">
+      <div class="timeline-item">
+        <h3>SRM Easwari Engineering College</h3>
+        <p>B.E. Computer Science & Engineering (AIML) — CGPA: 8.14</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="certificates">
+    <h2 class="section-title">Certificates & Achievements</h2>
+    <div class="cert-grid">
+      <div class="cert">
+        <h4>NPTEL — Course Completion</h4>
+        <p>Score: 68%</p>
+        <a href="https://publuu.com/flip-book/725255/_0_" target="_blank">View Certificate</a>
+      </div>
+      <div class="cert">
+        <h4>Java Basics — Springboard</h4>
+        <p>Course Completion</p>
+        <a href="https://publuu.com/flip-book/725255/_0_" target="_blank">View Certificate</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <h2 class="section-title">Get In Touch</h2>
+    <div class="contact">
+      <form action="mailto:harishkumarbalamurugan@gmail.com" method="post" enctype="text/plain">
+        <input type="text" name="name" placeholder="Your Name" required>
+        <input type="email" name="email" placeholder="Your Email" required>
+        <textarea name="message" rows="5" placeholder="Message"></textarea>
+        <button type="submit">Send Message</button>
+      </form>
+      <p style="margin-top:1rem;">or email directly at <a href="mailto:harishkumarbalamurugan@gmail.com" style="color:#146c72;text-decoration:none;font-weight:500;">harishkumarbalamurugan@gmail.com</a></p>
+    </div>
+  </section>
+
+  <footer>
+    © 2025 Harish Kumar — Built with HTML & CSS
+  </footer>
+</body>
+</html>
